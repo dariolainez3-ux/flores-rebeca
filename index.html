@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Rebeca 💛</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to bottom, #fff9c4, #ffe082);
+    text-align: center;
+    color: #5d4037;
+    overflow-x: hidden;
+}
+
+/* CONTENIDO */
+.container {
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 2.5em;
+}
+
+p {
+    font-size: 1.2em;
+    max-width: 600px;
+    margin: auto;
+    line-height: 1.6;
+}
+
+img {
+    width: 280px;
+    border-radius: 20px;
+    margin-top: 20px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+}
+
+button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: none;
+    background: #fbc02d;
+    color: #5d4037;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* FLORES CAYENDO */
+.flower {
+    position: fixed;
+    top: -50px;
+    font-size: 25px;
+    animation: fall linear infinite;
+    z-index: 1;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0.7;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Para el amor de mi vida 💛</h1>
+    <h2>Rebeca Espinoza</h2>
+
+    <img src="foto.jpg" alt="Nuestra foto">
+
+    <p>
+        Paso a paso, sin apresurar nada... <br><br>
+        porque tú eres el amor que siempre esperé. 💛 <br><br>
+        Cada momento contigo es especial, cada sonrisa tuya ilumina mi vida,
+        y cada día a tu lado es un regalo que valoro con todo mi corazón.
+    </p>
+
+    <p><strong>Nuestra linda historia comenzó el 3 de mayo del 2025 💕</strong></p>
+
+    <p>Con amor,<br> Darío Lainez 💛</p>
+
+    <button onclick="playMusic()">🎵 Reproducir nuestra canción</button>
+
+    <iframe id="music" width="0" height="0" frameborder="0" allow="autoplay"></iframe>
+
+</div>
+
+<script>
+// MÚSICA
+function playMusic() {
+    document.getElementById("music").src = "https://www.youtube.com/embed/zLX_GcXt2pI?autoplay=1";
+}
+
+// CREAR FLORES
+function crearFlores() {
+    for (let i = 0; i < 30; i++) {
+        let flor = document.createElement("div");
+        flor.classList.add("flower");
+        flor.innerHTML = "🌻";
+
+        flor.style.left = Math.random() * 100 + "vw";
+        flor.style.animationDuration = (3 + Math.random() * 5) + "s";
+        flor.style.fontSize = (20 + Math.random() * 20) + "px";
+
+        document.body.appendChild(flor);
+    }
+}
+
+crearFlores();
+</script>
+
+</body>
+</html>
